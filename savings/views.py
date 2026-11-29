@@ -50,11 +50,15 @@ def dashboard(request):
         "total_rounds": payouts.count(),
     })
 
-@admin_required
+@login_required
 def members_contributions(request):
+    is_admin = request.user.is_staff or request.user.is_superuser
     member_form = MemberForm()
     contribution_form = ContributionForm()
     if request.method == "POST":
+        if not is_admin:
+            messages.error(request, "Only administrators can manage members and contributions.")
+            return redirect("members_contributions")
         action = request.POST.get("action")
         if action == "add_member":
             member_form = MemberForm(request.POST)
@@ -71,8 +75,21 @@ def members_contributions(request):
                 messages.success(request, "Contribution saved successfully.")
                 return redirect("members_contributions")
     contributions = Contribution.objects.select_related("member")
+    if is_admin:
+        members = Member.objects.filter(is_active=True)
+        member_count = members.count()
+    else:
+        try:
+            member = request.user.member_profile
+            contributions = contributions.filter(member=member)
+            members = Member.objects.filter(pk=member.pk)
+            member_count = 1
+        except Member.DoesNotExist:
+            contributions = contributions.none()
+            members = Member.objects.none()
+            member_count = 0
     this_month_total = contributions.filter(contribution_date__year=timezone.localdate().year, contribution_date__month=timezone.localdate().month).aggregate(total=Sum("amount"))["total"] or Decimal("0.00")
-    return render(request, "savings/members_contributions.html", {"member_form": member_form, "contribution_form": contribution_form, "members": Member.objects.filter(is_active=True), "contributions": contributions[:100], "member_count": Member.objects.filter(is_active=True).count(), "this_month_total": this_month_total})
+    return render(request, "savings/members_contributions.html", {"member_form": member_form, "contribution_form": contribution_form, "members": members, "contributions": contributions[:100], "member_count": member_count, "this_month_total": this_month_total, "is_admin": is_admin})
 
 @login_required
 def rotation_payouts(request):
@@ -198,8 +215,6 @@ def export_report(request):
     return response
 
 def login_page(request):
-    if request.user.is_authenticated:
-        return redirect("dashboard")
     form = AuthenticationForm(request, data=request.POST or None)
     if request.method == "POST" and form.is_valid():
         login(request, form.get_user())

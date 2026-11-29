@@ -16,7 +16,7 @@
     </a>
     <nav class="header-actions" aria-label="Main navigation">
       <a class="nav-login" href="{% url 'login' %}">Login</a>
-      <a class="button button-small" href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'register' %}{% endif %}">{% if user.is_authenticated %}Open Dashboard{% else %}Get Started{% endif %}</a>
+      <a class="button button-small" href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'register' %}{% endif %}" aria-label="{% if user.is_authenticated %}Open dashboard{% else %}Create a new account{% endif %}">{% if user.is_authenticated %}Open Dashboard{% else %}Create a new account{% endif %}</a>
     </nav>
   </header>
 
@@ -27,7 +27,7 @@
         <h1>Make every contribution <span>count.</span></h1>
         <p class="hero-description">Keep your Ajo and Esusu rotating group savings organized. Record contributions, track contribution dates, and keep your group’s records clear in one place.</p>
         <div class="hero-actions">
-          <a class="button" href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'register' %}{% endif %}">{% if user.is_authenticated %}Go to Dashboard{% else %}Get Started <span aria-hidden="true">→</span>{% endif %}</a>
+          <a class="button" href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'register' %}{% endif %}">{% if user.is_authenticated %}Go to Dashboard{% else %}Create a new account <span aria-hidden="true">→</span>{% endif %}</a>
           <a class="button button-outline" href="{% url 'login' %}">Login to your account</a>
         </div>
         <div class="trust-note"><span class="check-mark">✓</span> One organized place for your group’s contribution records</div>
@@ -59,7 +59,7 @@
     </section>
 
     <section class="cta-section section-wrap"><div><span class="eyebrow">START WITH A CLEARER RECORD</span><h2>Bring your contribution records together.</h2>
-      <p>Sign in to continue managing your group’s daily savings.</p></div><a class="button" href="{% url 'login' %}">Login to ContriTrack <span aria-hidden="true">→</span></a></section>
+      <p>Create an account to get started, or sign in to continue managing your group’s daily savings.</p></div><a class="button" href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'register' %}{% endif %}">{% if user.is_authenticated %}Open Dashboard{% else %}Create a new account{% endif %} <span aria-hidden="true">→</span></a></section>
   </main>
 
   <footer class="site-footer"><a class="footer-brand" href="{% url 'landing' %}"><span class="brand-mark">C</span> ContriTrack</a><p>Simple savings. Clear records.</p><span>© 2026 ContriTrack</span></footer>

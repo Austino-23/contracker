@@ -2,14 +2,14 @@
 {% block title %}Members & Contributions | ContriTrack{% endblock %}
 {% block breadcrumb %}Members & Contributions{% endblock %}
 {% block content %}
-<section class="page-heading"><div><p class="eyebrow">GROUP MANAGEMENT</p><h1>Members & Contributions</h1><p class="muted">Manage your group members and record their contributions.</p></div><button class="button button-primary" id="addMemberBtn">＋ Add member</button></section>
+<section class="page-heading"><div><p class="eyebrow">{% if is_admin %}GROUP MANAGEMENT{% else %}YOUR SAVINGS{% endif %}</p><h1>Members & Contributions</h1><p class="muted">{% if is_admin %}Manage your group members and record their contributions.{% else %}View your contribution records.{% endif %}</p></div>{% if is_admin %}<button class="button button-primary" id="addMemberBtn">＋ Add member</button>{% endif %}</section>
 {% if messages %}<div class="notice"><div>{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div></div>{% endif %}
 <section class="stats-grid stats-three">
   <article class="stat-card"><div class="stat-top"><span class="stat-label">Total members</span><span class="stat-icon icon-purple">♙</span></div><div class="stat-value">{{ member_count }}</div><div class="stat-foot">Active savings group members</div></article>
   <article class="stat-card"><div class="stat-top"><span class="stat-label">Contributions this month</span><span class="stat-icon icon-green">₦</span></div><div class="stat-value">₦{{ this_month_total|floatformat:2 }}</div><div class="stat-foot">Saved contribution records</div></article>
   <article class="stat-card"><div class="stat-top"><span class="stat-label">Contribution records</span><span class="stat-icon icon-orange">◷</span></div><div class="stat-value">{{ contributions|length }}</div><div class="stat-foot">Latest records shown below</div></article>
 </section>
-<div class="two-column-layout">
+{% if is_admin %}<div class="two-column-layout">
   <section class="panel">
     <div class="panel-heading"><div><h2>Record contribution</h2><p class="muted">Enter the member, amount and contribution date.</p></div><span class="panel-symbol">₦</span></div>
     <form method="post" class="form-stack">
@@ -31,7 +31,7 @@
       <button class="button button-secondary button-full" type="submit">Add member <span>＋</span></button>
     </form>
   </section>
-</div>
+</div>{% endif %}
 
 <section class="panel activity-panel">
   <div class="panel-heading"><div><h2>Contribution records</h2><p class="muted">Member name, amount and contribution date</p></div><div class="search-box"><span>⌕</span><input id="tableSearch" type="search" placeholder="Search members..." aria-label="Search contribution records"></div></div>
