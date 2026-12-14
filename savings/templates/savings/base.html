@@ -20,9 +20,15 @@
     <div class="nav-caption">WORKSPACE</div>
     <nav class="side-nav" aria-label="Main navigation">
       <a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><span class="nav-icon">▦</span> Dashboard</a>
+      {% if user.is_staff or user.is_superuser %}
       <a href="{% url 'members_contributions' %}" class="nav-link {% if request.resolver_match.url_name == 'members_contributions' %}active{% endif %}"><span class="nav-icon">♙</span> Members & Contributions</a>
       <a href="{% url 'rotation_payouts' %}" class="nav-link {% if request.resolver_match.url_name == 'rotation_payouts' %}active{% endif %}"><span class="nav-icon">↻</span> Ajo Rotation & Payouts</a>
       <a href="{% url 'history_reports_settings' %}" class="nav-link {% if request.resolver_match.url_name == 'history_reports_settings' %}active{% endif %}"><span class="nav-icon">▤</span> History, Reports & Settings</a>
+      {% else %}
+      <a href="{% url 'members_contributions' %}" class="nav-link {% if request.resolver_match.url_name == 'members_contributions' %}active{% endif %}"><span class="nav-icon">♙</span> My Contributions</a>
+      <a href="{% url 'rotation_payouts' %}" class="nav-link {% if request.resolver_match.url_name == 'rotation_payouts' %}active{% endif %}"><span class="nav-icon">↻</span> My Payout</a>
+      <a href="{% url 'history_reports_settings' %}" class="nav-link {% if request.resolver_match.url_name == 'history_reports_settings' %}active{% endif %}"><span class="nav-icon">▤</span> My History</a>
+      {% endif %}
     </nav>
     <div class="sidebar-bottom">
       <div class="help-card"><span class="help-symbol">?</span><strong>Need a hand?</strong><p>Your savings overview, all in one place.</p></div>

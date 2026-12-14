@@ -1,8 +1,8 @@
 {% extends 'savings/base.html' %}
-{% block title %}Members & Contributions | ContriTrack{% endblock %}
-{% block breadcrumb %}Members & Contributions{% endblock %}
+{% block title %}{% if is_admin %}Members & Contributions{% else %}My Contributions{% endif %} | ContriTrack{% endblock %}
+{% block breadcrumb %}{% if is_admin %}Members & Contributions{% else %}My Contributions{% endif %}{% endblock %}
 {% block content %}
-<section class="page-heading"><div><p class="eyebrow">{% if is_admin %}GROUP MANAGEMENT{% else %}YOUR SAVINGS{% endif %}</p><h1>Members & Contributions</h1><p class="muted">{% if is_admin %}Manage your group members and record their contributions.{% else %}View your contribution records.{% endif %}</p></div>{% if is_admin %}<button class="button button-primary" id="addMemberBtn">＋ Add member</button>{% endif %}</section>
+<section class="page-heading"><div><p class="eyebrow">{% if is_admin %}GROUP MANAGEMENT{% else %}YOUR SAVINGS{% endif %}</p><h1>{% if is_admin %}Members & Contributions{% else %}My Contributions{% endif %}</h1><p class="muted">{% if is_admin %}Manage your group members and record their contributions.{% else %}View your contribution records.{% endif %}</p></div>{% if is_admin %}<button class="button button-primary" id="addMemberBtn">＋ Add member</button>{% endif %}</section>
 {% if messages %}<div class="notice"><div>{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div></div>{% endif %}
 <section class="stats-grid stats-three">
   <article class="stat-card"><div class="stat-top"><span class="stat-label">Total members</span><span class="stat-icon icon-purple">♙</span></div><div class="stat-value">{{ member_count }}</div><div class="stat-foot">Active savings group members</div></article>

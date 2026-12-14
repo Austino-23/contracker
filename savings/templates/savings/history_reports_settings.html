@@ -1,8 +1,8 @@
 {% extends 'savings/base.html' %}
-{% block title %}History, Reports & Settings | ContriTrack{% endblock %}
-{% block breadcrumb %}History, Reports & Settings{% endblock %}
+{% block title %}{% if is_admin %}History, Reports & Settings{% else %}My History{% endif %} | ContriTrack{% endblock %}
+{% block breadcrumb %}{% if is_admin %}History, Reports & Settings{% else %}My History{% endif %}{% endblock %}
 {% block content %}
-<section class="page-heading"><div><p class="eyebrow">RECORDS & CONFIGURATION</p><h1>History, Reports & Settings</h1><p class="muted">Review saved contributions and payouts. Reports reflect the selected date range.</p></div><a class="button button-primary" href="{% url 'export_report' %}">↓ Export CSV report</a></section>
+<section class="page-heading"><div><p class="eyebrow">{% if is_admin %}RECORDS & CONFIGURATION{% else %}YOUR RECORDS{% endif %}</p><h1>{% if is_admin %}History, Reports & Settings{% else %}My History{% endif %}</h1><p class="muted">Review saved contributions and payouts. Reports reflect the selected date range.</p></div><a class="button button-primary" href="{% url 'export_report' %}">↓ Export CSV report</a></section>
 {% if messages %}<div class="notice"><div>{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div></div>{% endif %}
 <section class="stats-grid stats-three">
 <article class="stat-card"><div class="stat-top"><span class="stat-label">Total contributions</span><span class="stat-icon icon-purple">₦</span></div><div class="stat-value">₦{{ total|floatformat:2 }}</div><div class="stat-foot">{{ contribution_count }} contribution records in range</div></article>

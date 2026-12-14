@@ -4,7 +4,7 @@
 {% block content %}
 <section class="welcome-row">
     <div><p class="eyebrow">CONTRITRACK OVERVIEW</p>
-        <h1>Welcome, {{ user.get_full_name|default:user.username }} <span class="wave">✦</span></h1>
+        <h1>Welcome, {{ user.get_full_name|default:user.username }}{% if is_admin %} <span class="wave">✦</span>{% endif %}</h1>
         <p class="muted">{% if is_admin %}Here is your savings group’s current activity.{% else %}Here is your personal contribution and payout summary.{% endif %}</p></div>{% if is_admin %}<a class="button button-primary" href="{% url 'members_contributions' %}">＋ Record contribution</a>{% endif %}</section>
 {% if messages %}
 <div class="notice"><div>{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>
